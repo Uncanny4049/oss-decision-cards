@@ -1,7 +1,7 @@
 ---
 type: 决策
 project: spring
-id: Spring-Framework-7-JSpecify-28797
+id: Spring-Framework-7-JSpecify
 title: Spring Framework 7 改用 JSpecify 声明空值安全，废弃自家基于 JSR 305 的空值注解
 status: 已实现
 proposed: 未核实（议题 #28797 的开启日期没能从页面读到）
