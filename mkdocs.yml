@@ -1,0 +1,78 @@
+# 网站的基础配置。导航和页面由 scripts/build_site.py 生成到 _mkdocs.gen.yml 和 _site_src/，
+# 那份生成的配置会继承这里的设置。本地预览：
+#   pip install -r requirements-site.txt
+#   python3 scripts/build_site.py && mkdocs serve -f _mkdocs.gen.yml
+
+site_name: 开源项目设计决策卡片盒
+site_description: 记录 Kafka、Spring 全家桶、Go 和 Java 在关键时刻的设计决策：遇到什么问题、考虑过哪些方案、最后怎么选、为什么。
+site_url: https://uncanny4049.github.io/oss-decision-cards/
+repo_url: https://github.com/Uncanny4049/oss-decision-cards
+repo_name: Uncanny4049/oss-decision-cards
+edit_uri: ""
+
+theme:
+  name: material
+  language: zh
+  # 不从 Google Fonts 加载字体，用系统自带的中文字体，在国内打开更快。
+  font: false
+  icon:
+    logo: material/cards-outline
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: 切换到浅色模式
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-auto
+        name: 跟随系统
+  features:
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - navigation.instant
+    - navigation.tracking
+    - search.suggest
+    - search.highlight
+    - search.share
+    - toc.follow
+    - content.code.copy
+
+plugins:
+  # 装了 jieba 后，搜索插件会自动给中文分词，中文关键词才能搜到。
+  - search:
+      lang:
+        - zh
+        - en
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      # 让中文标题也有可读的锚点，而不是 _1、_2。
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+
+extra:
+  generator: false
+
+copyright: 卡片由仓库里的 Markdown 原稿自动生成，每次推送到 main 都会更新。

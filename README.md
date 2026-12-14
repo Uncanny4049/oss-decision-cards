@@ -24,6 +24,9 @@
 
 已经随正式版本发布、发布说明也写了的决策一般是 A1；只通过了提案还没落地的一般是 A2。
 
+## 网页阅读（网站）
+网站地址：<https://uncanny4049.github.io/oss-decision-cards/>，有按项目分组的目录、中文全文搜索和深色模式。它由 `scripts/build_site.py` 和 MkDocs Material 从卡片自动生成：每次推送到 main，GitHub Actions 工作流 `.github/workflows/publish-site.yml` 都会重新生成并发布到 GitHub Pages。`_templates/` 里的模板不上网站。本地预览：`pip install -r requirements-site.txt`，再运行 `python3 scripts/build_site.py && mkdocs serve -f _mkdocs.gen.yml`。
+
 ## 网页阅读（Wiki）
 仓库的 [Wiki](https://github.com/Uncanny4049/oss-decision-cards/wiki) 由 `scripts/build_wiki.py` 从卡片自动生成：每次推送到 main，GitHub Actions 工作流 `.github/workflows/publish-wiki.yml` 都会重新生成并推送。要改内容就改仓库里的卡片，直接在 Wiki 上改会在下次同步时被覆盖。
 
