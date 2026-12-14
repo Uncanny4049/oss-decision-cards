@@ -1,0 +1,75 @@
+# 开源项目设计决策卡片盒
+
+这里记录大型开源项目在关键时刻遇到了什么问题、考虑过哪些方案、最后怎么选、为什么这么选。目前追踪 Kafka、Spring 全家桶、Go 和 Java。
+
+用 Obsidian 打开这个文件夹即可阅读，卡片之间用 `[[双链]]` 连接，主题卡把不同项目里的同类问题放在一起对照。GitHub 网页上双链不会变成可点的链接，建议在 Obsidian 里看。
+
+## 卡片怎么组织
+- **决策卡**（`kafka/`、`spring/`、`go/`、`java/`）：一张卡只写一个决策，标题是一句完整的话。正文分成问题、考虑过的方案、最终选择、理由、反对意见与代价、我的解读、结果回顾。前几节只写来源里有的事实，自己的判断只放在“我的解读”。
+- **主题卡**（`hubs/`）：把同一类问题在不同项目里的决策链在一起，比如“并发模型”“向后兼容与破坏性变更”。跨项目的对照最值得看。
+- **来源卡**（`sources/`）：每个发布渠道一张，比如 Kafka 的 KIP 维基、OpenJDK 的 JEP 索引。可靠性只在这里评一次。
+- **模板和规则**（`_templates/`）：新写卡片时复制模板，规则写在 [[写卡规则]]。
+
+## 去哪里找原始材料
+- **Kafka：** KIP（Kafka Improvement Proposals）维基、dev 邮件列表、发布公告。
+- **Spring：** 没有正式提案流程，主要看 GitHub 议题、各项目 wiki 上的发布说明和迁移指南、spring.io 博客。
+- **Go：** golang/proposal 里的设计文档、golang/go 的 proposal 议题、go.dev 博客和发布说明。
+- **Java：** openjdk.org 上的 JEP、各项目（Loom、Amber、Valhalla）的设计笔记和邮件列表。
+
+## 评级（Admiralty 代码）
+每张卡的 `rating` 由两部分拼成，比如 A1：
+- **来源可靠性：** A 完全可靠，B 通常可靠，C 还算可靠，D 通常不可靠，E 不可靠，F 无法判断。
+- **内容可信度：** 1 已被其他独立来源证实，2 很可能是真的，3 可能是真的，4 存疑，5 不太可能，6 无法判断。
+
+已经随正式版本发布、发布说明也写了的决策一般是 A1；只通过了提案还没落地的一般是 A2。
+
+## 维护习惯
+- 每张卡都写了版本和写卡日期，`review_after` 是建议回来复查的时间，到时补上“结果回顾”，看当初的判断对不对。
+- 卡片 front matter 里标了“未核实”的日期或细节，是写卡时原始页面没能确认的，复查时优先补。
+
+## 主题卡
+- [[主题-并发模型]]
+- [[主题-泛型与类型系统]]
+- [[主题-错误处理与空值]]
+- [[主题-向后兼容与破坏性变更]]
+- [[主题-默认值与用户选择]]
+- [[主题-把外部组件收进核心]]
+- [[主题-性能与资源占用]]
+- [[主题-被否决或撤回的提案]]
+
+## 决策卡索引（截至 2026-12-14）
+
+### Kafka（6 张）
+- [[KIP-1150|Kafka 接受“无盘主题”方向，让按主题选择的新主题类型直接以对象存储为主存储]]（已接受）
+- [[KIP-405|Kafka 引入分层存储，把已写完的日志段挪到对象存储等远端系统]]（已实现）
+- [[KIP-500|Kafka 用内置的 Raft 元数据仲裁（KRaft）取代 ZooKeeper]]（已实现）
+- [[KIP-848|Kafka 把消费者组的分区分配从客户端搬到 broker 端，并取消全组同步的再平衡]]（已实现）
+- [[KIP-896|Kafka 在 4.0 放弃“永远支持所有协议版本”，移除 2.1 之前的旧客户端协议版本]]（已实现）
+- [[KIP-932|Kafka 用“共享组”在普通主题上支持队列式消费，而不是新增一种队列对象]]（已实现）
+
+### Spring 全家桶（6 张）
+- [[Spring-AOT-native-in-core|Spring 把实验项目 Spring Native 的 AOT 引擎收进 Framework 6 和 Boot 3，原生镜像成为正式支持]]（已实现）
+- [[Spring-Boot-4-modularization|Spring Boot 4 把单个 spring-boot-autoconfigure 大 jar 拆成按技术划分的模块，并用 classic starter 过渡]]（已实现）
+- [[Spring-Boot-virtual-threads-opt-in|Spring Boot 3.2 支持虚拟线程，但要用户用 spring.threads.virtual.enabled 主动打开]]（已实现）
+- [[Spring-Framework-6-Java17-Jakarta|Spring Framework 6 和 Spring Boot 3 把基线一次提到 Java 17 和 Jakarta EE（javax 改为 jakarta）]]（已实现）
+- [[Spring-Framework-7-JSpecify|Spring Framework 7 改用 JSpecify 声明空值安全，废弃自家基于 JSR 305 的空值注解]]（已实现）
+- [[Spring-Framework-7-core-resilience|Spring Framework 7 把精简后的重试和并发限流收进核心，独立的 Spring Retry 项目随之归档]]（已实现）
+
+### Go（7 张）
+- [[Go-32437|Go 拒绝了 try 内置函数，并在 2025 年宣布不再推进错误处理的语法改动]]（已拒绝）
+- [[Go-43651|Go 用“以接口为约束的类型参数”加入泛型，放弃了单独的 contracts 设计]]（已实现）
+- [[Go-58894|Go 把工具链遥测从“默认开启、可退出”改为“默认只存本地、上传需用户主动开启”]]（已实现）
+- [[Go-60078|Go 1.22 把 for 循环变量改成每次迭代一份，并用 go.mod 的 go 版本行控制新旧语义]]（已实现）
+- [[Go-61405|Go 1.23 允许 for range 遍历函数，以“推送式”迭代器作为标准迭代协议]]（已实现）
+- [[Go-71497|Go 新建 encoding/json/v2 和 jsontext，并把 v1 改为在 v2 之上实现，而不是直接修改 v1 的行为]]（已实现）
+- [[Go-73581|Go 换用按内存页扫描的 Green Tea 垃圾回收器，先实验一版再设为默认]]（已实现）
+
+### Java（7 张）
+- [[JEP-411|Java 弃用并最终永久禁用 Security Manager，不再提供进程内沙箱]]（已实现）
+- [[JEP-444|Java 用 JVM 调度的虚拟线程（用户态线程）支持高并发，而不是引入 async/await 或推广响应式风格]]（已实现）
+- [[JEP-451|Java 要求在运行中加载 agent 必须由应用方在启动参数里明确允许（“完整性默认”的一步）]]（已实现）
+- [[JEP-465|Java 在两轮预览后撤回 String Templates，不在 JDK 23 中继续预览]]（已撤回）
+- [[JEP-471|Java 分阶段弃用并移除 sun.misc.Unsafe 的内存访问方法，改用 VarHandle 和 FFM API]]（已实现）
+- [[JEP-505|Java 结构化并发连续多轮预览，并在 JDK 25 的第五次预览中重做 API（工厂方法加 Joiner）]]（预览中）
+- [[Java-generics-erasure|Java 在 JDK 5 用类型擦除实现泛型，以保证现有类能平滑地泛型化]]（已实现）
+
