@@ -6,7 +6,7 @@ title: Java 在 JDK 5 用类型擦除实现泛型，以保证现有类能平滑�
 status: 已实现
 proposed: 2004-09
 decided: 2004-09
-versions: "JDK 5 引入泛型（擦除实现）；Valhalla 计划在值类（JEP 401）之后逐步改进，尚无落地版本"
+versions: "JDK 5 引入泛型（擦除实现）；JDK 28 预览值对象（JEP 401），特化泛型尚无 JEP"
 topics:
   - "[[主题-泛型与类型系统]]"
   - "[[主题-向后兼容与破坏性变更]]"
@@ -58,6 +58,7 @@ JDK 5 加泛型时，已经有大量代码在用非泛型的 `ArrayList` 等集�
 - [[主题-性能与资源占用]]
 - [[Go-43651|Go 加入泛型]]
 - [[JEP-444|Java 虚拟线程]]（同样沿用旧 API、不分裂生态）
+- [[JEP-401|Java 以值对象作为 Valhalla 的第一步]]（JDK 28 预览）
 
 ## 来源
 - [Brian Goetz：Background: How We Got the Generics We Have（In Defense of Erasure，2020-06）](https://openjdk.org/projects/valhalla/design-notes/in-defense-of-erasure)，来源卡 [[来源-Java-Valhalla-设计笔记]]，本条内容可信度 1

@@ -8,6 +8,7 @@ proposed: 2021-12
 decided: 2022-11
 versions: "Spring Native 0.11（2021-12）引入新 AOT 引擎；Framework 6.0.0-M3（2022-03）合入 AOT 基础设施；Framework 6.0 / Boot 3.0（2022-11）正式支持 GraalVM 原生镜像；Spring Native 停止发布并归档（2023-02 公告）"
 topics:
+  - "[[主题-预览与实验阶段]]"
   - "[[主题-把外部组件收进核心]]"
   - "[[主题-性能与资源占用]]"
 sources:
@@ -54,6 +55,7 @@ AOT 引擎在构建期创建并检查（不启动）`ApplicationContext`，把�
 - [[主题-性能与资源占用]]
 - [[Spring-Framework-6-Java17-Jakarta|Spring 6 / Boot 3 的 Java 17 + Jakarta 基线]]
 - [[Spring-Boot-4-modularization|Spring Boot 4 拆分自动配置大 jar]]
+- [[主题-预览与实验阶段]]
 
 ## 来源
 - [New AOT Engine Brings Spring Native to the Next Level（2021-12-09，Sébastien Deleuze）](https://spring.io/blog/2021/12/09/new-aot-engine-brings-spring-native-to-the-next-level) ，来源卡 [[来源-Spring-官方博客]]，本条内容可信度 2
