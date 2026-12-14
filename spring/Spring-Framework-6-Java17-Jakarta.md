@@ -29,7 +29,7 @@ Spring Framework 5.3 要同时支持 JDK 8 到 17、Java EE 7/8（javax 包名�
 - **一次性切到 Java 17 + Jakarta EE 9：** 被采纳。
 
 ## 最终选择
-2021-09 SpringOne 上宣布，Juergen Hoeller 随后发文：Framework 6 和 Boot 3 要求 JDK 17+、Jakarta EE 9+，运行环境至少 Tomcat 10 / Jetty 11。2022-11 两者 GA，Boot 3.0 在可能的地方直接选了 Jakarta EE 10 兼容的依赖。后来的调整：Framework 7.0（2025-11）保留 JDK 17 基线但推荐 JDK 25，Jakarta EE 提到 11；Boot 4.0 因此要求 Servlet 6.1，并移除了尚不兼容的 Undertow。
+2021-09 SpringOne 上宣布，Juergen Hoeller 随后发文：Framework 6 和 Boot 3 要求 JDK 17+、Jakarta EE 9+，运行环境至少 Tomcat 10 / Jetty 11。2022-11 两者 GA，Boot 3.0 在可能的地方直接选了 Jakarta EE 10 兼容的依赖。后来的调整：Framework 7.0（2025-11）保留 JDK 17 基线但推荐 JDK 25，Jakarta EE 提到 11；Boot 4.0 因此要求 Servlet 6.1，并移除了尚不兼容的 [[Spring-Boot-4-undertow-removal|Undertow]]（2026-04 维护者决定不再恢复）。
 
 ## 理由
 - 新基线能带来更好的 API 设计和集成，为框架和用户“面向未来”。
@@ -52,6 +52,7 @@ Spring Framework 5.3 要同时支持 JDK 8 到 17、Java EE 7/8（javax 包名�
 - [[主题-向后兼容与破坏性变更]]
 - [[Spring-AOT-native-in-core|Spring 把 AOT 和原生镜像支持收进核心]]
 - [[Spring-Boot-virtual-threads-opt-in|Spring Boot 3.2 的虚拟线程默认关闭]]
+- [[Spring-Boot-4-undertow-removal|Spring Boot 4 移除 Undertow]]
 
 ## 来源
 - [A Java 17 and Jakarta EE 9 baseline for Spring Framework 6（2021-09-02，Juergen Hoeller）](https://spring.io/blog/2021/09/02/a-java-17-and-jakarta-ee-9-baseline-for-spring-framework-6) ，来源卡 [[来源-Spring-官方博客]]，本条内容可信度 1

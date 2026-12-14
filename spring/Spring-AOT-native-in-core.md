@@ -56,6 +56,8 @@ AOT 引擎在构建期创建并检查（不启动）`ApplicationContext`，把�
 - [[Spring-Framework-6-Java17-Jakarta|Spring 6 / Boot 3 的 Java 17 + Jakarta 基线]]
 - [[Spring-Boot-4-modularization|Spring Boot 4 拆分自动配置大 jar]]
 - [[主题-预览与实验阶段]]
+- [[Spring-Boot-4-launch-script-removal|Spring Boot 4 移除内嵌启动脚本]]
+- [[Spring-Boot-4-opentelemetry-starter|Spring Boot 4 的 OpenTelemetry starter]]（不推荐 agent 的理由之一是原生镜像）
 
 ## 来源
 - [New AOT Engine Brings Spring Native to the Next Level（2021-12-09，Sébastien Deleuze）](https://spring.io/blog/2021/12/09/new-aot-engine-brings-spring-native-to-the-next-level) ，来源卡 [[来源-Spring-官方博客]]，本条内容可信度 2

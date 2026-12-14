@@ -56,6 +56,7 @@ Boot 1.0（2014）的 `spring-boot-autoconfigure` 只有 182 KiB，到 3.5 已�
 - [[主题-默认值与用户选择]]
 - [[Spring-AOT-native-in-core|Spring 把 AOT 和原生镜像支持收进核心]]
 - [[Spring-Framework-7-JSpecify|Spring Framework 7 改用 JSpecify]]
+- [[Spring-Boot-4-opentelemetry-starter|Spring Boot 4 的 OpenTelemetry starter]]（模块化后“该由哪个模块带进来”的又一个例子）
 
 ## 来源
 - [Modularizing Spring Boot（2025-10-28，The Spring Boot Team）](https://spring.io/blog/2025/10/28/modularizing-spring-boot) ，来源卡 [[来源-Spring-官方博客]]，本条内容可信度 1

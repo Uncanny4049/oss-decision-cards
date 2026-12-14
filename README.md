@@ -56,9 +56,16 @@
 - [[KIP-896|Kafka 在 4.0 放弃“永远支持所有协议版本”，移除 2.1 之前的旧客户端协议版本]]（已实现）
 - [[KIP-932|Kafka 用“共享组”在普通主题上支持队列式消费，而不是新增一种队列对象]]（已实现）
 
-### Spring 全家桶（6 张）
+### Spring 全家桶（13 张）
 - [[Spring-AOT-native-in-core|Spring 把实验项目 Spring Native 的 AOT 引擎收进 Framework 6 和 Boot 3，原生镜像成为正式支持]]（已实现）
+- [[Spring-Boot-4-api-versioning|Spring Framework 7 和 Spring Boot 4 内置 API 版本控制，只提供构件和配置项，不替用户规定版本策略]]（已实现）
+- [[Spring-Boot-4-jackson-3|Spring Boot 4 默认改用 Jackson 3，Jackson 2 只保留为一个已废弃的过渡模块]]（已实现）
+- [[Spring-Boot-4-launch-script-removal|Spring Boot 4 移除“完全可执行 jar”的内嵌启动脚本，uber jar 只保留 java -jar 一种运行方式]]（已实现）
 - [[Spring-Boot-4-modularization|Spring Boot 4 把单个 spring-boot-autoconfigure 大 jar 拆成按技术划分的模块，并用 classic starter 过渡]]（已实现）
+- [[Spring-Boot-4-opentelemetry-starter|Spring Boot 4 推出自己的 spring-boot-starter-opentelemetry，用 Micrometer 埋点加 OTLP 协议接入 OpenTelemetry，而不是推荐 OTel 的 Java agent 或其官方 starter]]（已实现）
+- [[Spring-Boot-4-spock-groovy5|Spring Boot 4 为升级到 Groovy 5 暂时去掉 Spock 集成，等 Spock 支持 Groovy 5 之后在 4.1 恢复]]（已实现）
+- [[Spring-Boot-4-undertow-removal|Spring Boot 4 因 Undertow 不支持 Servlet 6.1 而移除对它的支持，Undertow 跟上之后也决定不再恢复]]（已实现）
+- [[Spring-Boot-4.2-resttemplate-deprecation|Spring Framework 7.1 和 Spring Boot 4.2 正式废弃 RestTemplate，阻塞式 HTTP 调用统一改用 RestClient，计划在 Framework 8 移除]]（已实现）
 - [[Spring-Boot-virtual-threads-opt-in|Spring Boot 3.2 支持虚拟线程，但要用户用 spring.threads.virtual.enabled 主动打开]]（已实现）
 - [[Spring-Framework-6-Java17-Jakarta|Spring Framework 6 和 Spring Boot 3 把基线一次提到 Java 17 和 Jakarta EE（javax 改为 jakarta）]]（已实现）
 - [[Spring-Framework-7-JSpecify|Spring Framework 7 改用 JSpecify 声明空值安全，废弃自家基于 JSR 305 的空值注解]]（已实现）
