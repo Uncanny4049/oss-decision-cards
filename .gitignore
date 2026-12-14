@@ -2,3 +2,5 @@
 .obsidian/cache
 .DS_Store
 .trash/
+_wiki_out/
+__pycache__/

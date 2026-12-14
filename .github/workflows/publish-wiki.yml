@@ -1,0 +1,45 @@
+name: 同步 Wiki
+
+# 每次推送到 main，就把卡片转换成 Wiki 页面并推到本仓库的 Wiki。
+# 仓库里的卡片是原稿，Wiki 只是阅读界面，直接在 Wiki 上改的内容下次同步时会被覆盖。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-wiki
+  cancel-in-progress: false
+
+jobs:
+  wiki:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 生成 Wiki 页面
+        run: python3 scripts/build_wiki.py "$RUNNER_TEMP/wiki_out"
+
+      - name: 推送到 Wiki
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          git clone "https://x-access-token:${TOKEN}@github.com/${REPO}.wiki.git" "$RUNNER_TEMP/wiki"
+          cd "$RUNNER_TEMP/wiki"
+          find . -maxdepth 1 -name '*.md' -delete
+          cp "$RUNNER_TEMP"/wiki_out/*.md .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Wiki 没有变化"
+          else
+            git commit -m "同步卡片盒 ${SHA}"
+            git push origin HEAD
+          fi

@@ -24,6 +24,9 @@
 
 已经随正式版本发布、发布说明也写了的决策一般是 A1；只通过了提案还没落地的一般是 A2。
 
+## 网页阅读（Wiki）
+仓库的 [Wiki](https://github.com/Uncanny4049/oss-decision-cards/wiki) 由 `scripts/build_wiki.py` 从卡片自动生成：每次推送到 main，GitHub Actions 工作流 `.github/workflows/publish-wiki.yml` 都会重新生成并推送。要改内容就改仓库里的卡片，直接在 Wiki 上改会在下次同步时被覆盖。
+
 ## 维护习惯
 - 每张卡都写了版本和写卡日期，`review_after` 是建议回来复查的时间，到时补上“结果回顾”，看当初的判断对不对。
 - 卡片 front matter 里标了“未核实”的日期或细节，是写卡时原始页面没能确认的，复查时优先补。
