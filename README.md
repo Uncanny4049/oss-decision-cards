@@ -25,7 +25,9 @@
 已经随正式版本发布、发布说明也写了的决策一般是 A1；只通过了提案还没落地的一般是 A2。
 
 ## 网页阅读（网站）
-网站地址：<https://uncanny4049.github.io/oss-decision-cards/>，有按项目分组的目录、中文全文搜索和深色模式。它由 `scripts/build_site.py` 和 MkDocs Material 从卡片自动生成：每次推送到 main，GitHub Actions 工作流 `.github/workflows/publish-site.yml` 都会重新生成并发布到 GitHub Pages。`_templates/` 里的模板不上网站。本地预览：`pip install -r requirements-site.txt`，再运行 `python3 scripts/build_site.py && mkdocs serve -f _mkdocs.gen.yml`。
+网站地址：<https://uncanny4049.github.io/oss-decision-cards/>，有按项目分组的目录、中文全文搜索、深色模式，还有一个能按项目、类型、状态、评级和主题筛选的[全部卡片](https://uncanny4049.github.io/oss-decision-cards/all/)页。网站用 Astro（Starlight 主题）生成，代码都在 `site/` 里：它把每张卡的 front matter 读成结构化数据，所有卡片的数据也能直接下载：<https://uncanny4049.github.io/oss-decision-cards/cards.json>。每次推送到 main，GitHub Actions 工作流 `.github/workflows/publish-site.yml` 都会重新生成并发布到 GitHub Pages。卡片本身不用为网站改格式，`_templates/` 里的模板不上网站。
+
+本地预览：装好 Node.js 22.23 以上（或 24），运行 `cd site && npm ci && npm run dev`。这会在 `site/node_modules/` 里装很多文件，用 Obsidian 的话，可以在“设置 > 文件与链接 > 排除的文件”里加上 `site/`。
 
 ## 网页阅读（Wiki）
 仓库的 [Wiki](https://github.com/Uncanny4049/oss-decision-cards/wiki) 由 `scripts/build_wiki.py` 从卡片自动生成：每次推送到 main，GitHub Actions 工作流 `.github/workflows/publish-wiki.yml` 都会重新生成并推送。要改内容就改仓库里的卡片，直接在 Wiki 上改会在下次同步时被覆盖。

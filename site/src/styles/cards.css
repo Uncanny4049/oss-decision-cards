@@ -1,0 +1,66 @@
+/* 卡片页顶部的“卡片信息”框，浅色和深色模式都跟随 Starlight 的配色变量。 */
+.card-info {
+	border: 1px solid var(--sl-color-gray-5);
+	border-inline-start: 4px solid var(--sl-color-accent);
+	border-radius: 0.5rem;
+	background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+	padding: 0.75rem 1rem;
+	font-size: var(--sl-text-sm);
+}
+.card-info__title {
+	font-weight: 600;
+	color: var(--sl-color-white);
+	margin-bottom: 0.5rem;
+}
+.card-info dl {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.25rem 1rem;
+	margin: 0;
+}
+.card-info dt {
+	font-weight: 600;
+	color: var(--sl-color-gray-2);
+	margin: 0;
+}
+.card-info dd {
+	margin: 0;
+}
+.card-info__note {
+	color: var(--sl-color-gray-3);
+}
+
+/* 全部卡片页的筛选条和表格 */
+.card-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1rem;
+	align-items: end;
+	margin-bottom: 1rem;
+}
+.card-filters label {
+	display: flex;
+	flex-direction: column;
+	font-size: var(--sl-text-sm);
+	gap: 0.25rem;
+}
+.card-filters select,
+.card-filters input {
+	font: inherit;
+	padding: 0.3rem 0.5rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.25rem;
+	background: var(--sl-color-black);
+	color: var(--sl-color-white);
+}
+.card-count {
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+}
+.card-table td,
+.card-table th {
+	vertical-align: top;
+}
+.card-table .nowrap {
+	white-space: nowrap;
+}

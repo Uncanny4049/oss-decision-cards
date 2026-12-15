@@ -1,0 +1,113 @@
+---
+// 全部卡片：把卡片当数据看，按项目、类型、状态、评级、主题筛选。
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import { PROJECT_NAMES } from '../../../lib/cards.mjs';
+
+const entries = (await getCollection('docs', (e) => e.data.card)).sort((a, b) =>
+	a.data.card.folder.localeCompare(b.data.card.folder) ||
+	a.data.card.stem.localeCompare(b.data.card.stem, 'en', { numeric: true }),
+);
+const titleOf = new Map(entries.map((e) => [e.data.card.stem, e.data.title]));
+const distinct = (pick) => [...new Set(entries.flatMap((e) => [pick(e.data.card)].flat()).filter(Boolean))].sort();
+const projects = distinct((c) => c.project);
+const types = distinct((c) => c.type);
+const statuses = distinct((c) => c.status);
+const ratings = distinct((c) => c.rating);
+const topics = distinct((c) => c.topics);
+const date = (c) => c.decided || c.released || c.proposed || '';
+---
+
+<StarlightPage
+	frontmatter={{ title: '全部卡片', description: '按项目、类型、状态、评级和主题筛选所有卡片。' }}
+>
+	<p>
+		这里把每张卡片的 front matter 当成数据列出来，可以组合筛选。要搜正文里的词，用页面顶部的搜索框。
+		同样的数据也可以下载：<a href={`${import.meta.env.BASE_URL}cards.json`}>cards.json</a>。
+	</p>
+
+	<form class="card-filters not-content" id="card-filters" onsubmit="return false">
+		<label>关键词<input type="search" name="q" placeholder="编号或标题里的词" /></label>
+		<label>项目
+			<select name="project"><option value="">全部</option>
+				{projects.map((p) => <option value={p}>{PROJECT_NAMES[p] ?? p}</option>)}
+			</select>
+		</label>
+		<label>类型
+			<select name="type"><option value="">全部</option>{types.map((t) => <option value={t}>{t}</option>)}</select>
+		</label>
+		<label>状态
+			<select name="status"><option value="">全部</option>{statuses.map((s) => <option value={s}>{s}</option>)}</select>
+		</label>
+		<label>评级
+			<select name="rating"><option value="">全部</option>{ratings.map((r) => <option value={r}>{r}</option>)}</select>
+		</label>
+		<label>主题
+			<select name="topic"><option value="">全部</option>
+				{topics.map((t) => <option value={t}>{t.replace(/^主题-/, '')}</option>)}
+			</select>
+		</label>
+		<span class="card-count" id="card-count" aria-live="polite">共 {entries.length} 张</span>
+	</form>
+
+	<table class="card-table">
+		<thead><tr><th>编号</th><th>卡片</th><th>项目</th><th>状态</th><th>评级</th><th>时间</th></tr></thead>
+		<tbody>
+			{entries.map(({ data: { title, card: c } }) => (
+				<tr
+					data-q={`${c.id} ${c.stem} ${title}`.toLowerCase()}
+					data-project={c.project}
+					data-type={c.type}
+					data-status={c.status}
+					data-rating={c.rating}
+					data-topics={c.topics.join('|')}
+				>
+					<td class="nowrap">{c.id}</td>
+					<td>
+						<a href={c.url}>{title}</a>
+						{c.topics.length > 0 && <br />}
+						{c.topics.length > 0 && <small>{c.topics.map((t) => t.replace(/^主题-/, '')).join('、')}</small>}
+					</td>
+					<td class="nowrap">{PROJECT_NAMES[c.project] ?? c.project}</td>
+					<td class="nowrap">{c.status || c.type}</td>
+					<td class="nowrap">{c.rating}</td>
+					<td class="nowrap">{date(c)}</td>
+				</tr>
+			))}
+		</tbody>
+	</table>
+</StarlightPage>
+
+<script>
+	const form = document.getElementById('card-filters') as HTMLFormElement;
+	const count = document.getElementById('card-count')!;
+	const rows = [...document.querySelectorAll<HTMLTableRowElement>('.card-table tbody tr')];
+	const params = new URLSearchParams(location.search);
+	for (const [k, v] of params) {
+		const field = form.elements.namedItem(k) as HTMLInputElement | null;
+		if (field) field.value = v;
+	}
+	function apply() {
+		const f = new FormData(form);
+		const q = String(f.get('q') ?? '').trim().toLowerCase();
+		let shown = 0;
+		for (const row of rows) {
+			const d = row.dataset;
+			const ok =
+				(!q || d.q!.includes(q)) &&
+				(!f.get('project') || d.project === f.get('project')) &&
+				(!f.get('type') || d.type === f.get('type')) &&
+				(!f.get('status') || d.status === f.get('status')) &&
+				(!f.get('rating') || d.rating === f.get('rating')) &&
+				(!f.get('topic') || d.topics!.split('|').includes(String(f.get('topic'))));
+			row.hidden = !ok;
+			if (ok) shown++;
+		}
+		count.textContent = shown === rows.length ? `共 ${rows.length} 张` : `筛出 ${shown} 张，共 ${rows.length} 张`;
+		const next = new URLSearchParams();
+		for (const [k, v] of f) if (v) next.set(k, String(v));
+		history.replaceState(null, '', next.size ? `?${next}` : location.pathname);
+	}
+	form.addEventListener('input', apply);
+	apply();
+</script>

@@ -4,6 +4,6 @@
 .trash/
 _wiki_out/
 __pycache__/
-_site_src/
-_site/
-_mkdocs.gen.yml
+site/node_modules/
+site/dist/
+site/.astro/
